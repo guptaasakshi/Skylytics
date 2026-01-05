@@ -1,0 +1,7 @@
+Metric,Value
+Data Period,2023-01-01 to 2023-12-31
+Total Days Analyzed,365
+Average Temperature,20 °C
+Temperature Range,4.63 °C to 34.36 °C
+Forecast Model,"ARIMA(3,1,2)"
+Next 30-Day Average Forecast,21.48 °C

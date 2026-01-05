@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Data Visualization Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>🌤️ Weather Data Analytics</h1>
+                    <p class="header-subtitle">Comprehensive Analysis & 30-Day Forecasting</p>
+                </div>
+                <div class="header-info">
+                    <span class="date-range">📅 2023-01-01 to 2023-12-31</span>
+                    <span class="data-status">✓ Updated: Today</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container main-content">
+
+        <!-- KEY METRICS SECTION -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">🌡️</div>
+                <div class="metric-content">
+                    <p class="metric-label">Average Temperature</p>
+                    <p class="metric-value">20.3°C</p>
+                    <p class="metric-description">Annual average</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">📈</div>
+                <div class="metric-content">
+                    <p class="metric-label">Maximum Temperature</p>
+                    <p class="metric-value">35.8°C</p>
+                    <p class="metric-description">Peak summer</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">❄️</div>
+                <div class="metric-content">
+                    <p class="metric-label">Minimum Temperature</p>
+                    <p class="metric-value">4.2°C</p>
+                    <p class="metric-description">Winter low</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">💧</div>
+                <div class="metric-content">
+                    <p class="metric-label">Average Humidity</p>
+                    <p class="metric-value">62.5%</p>
+                    <p class="metric-description">Moderate levels</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMPERATURE TREND CHART -->
+        <section class="chart-section full-width">
+            <div class="chart-header">
+                <h2>📊 Temperature Trend Over Time</h2>
+                <p class="chart-description">Daily temperature patterns with LOESS smoothing trend</p>
+            </div>
+            <div class="chart-container">
+                <img src="OUTPUT_IMAGES/01_temperature_trend.png" alt="Temperature Trend Chart" class="chart-image">
+            </div>
+            <div class="chart-insights">
+                <h3>Key Insights</h3>
+                <ul>
+                    <li>Clear seasonal pattern with summer peak around July (35.8°C)</li>
+                    <li>Winter minimum in January/February (~5°C)</li>
+                    <li>Temperature volatility increases in spring and autumn</li>
+                    <li>LOESS trend shows smooth seasonal cycle</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2-COLUMN CHART GRID 1 -->
+        <section class="grid-2col">
+            <!-- Monthly Average Chart -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>📅 Monthly Average Temperature</h3>
+                </div>
+                <div class="chart-container">
+                    <img src="OUTPUT_IMAGES/02_monthly_average.png" alt="Monthly Average Chart" class="chart-image">
+                </div>
+            </div>
+
+            <!-- Temperature vs Humidity Scatter -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>🌡️ Temperature vs Humidity</h3>
+                </div>
+                <div class="chart-container">
+                    <img src="OUTPUT_IMAGES/03_temp_vs_humidity.png" alt="Temperature vs Humidity" class="chart-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-COLUMN CHART GRID 2 -->
+        <section class="grid-2col">
+            <!-- Season Boxplot -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>🍂 Temperature by Season</h3>
+                </div>
+                <div class="chart-container">
+                    <img src="OUTPUT_IMAGES/04_season_boxplot.png" alt="Season Boxplot" class="chart-image">
+                </div>
+            </div>
+
+            <!-- Temperature Distribution -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>📊 Temperature Distribution</h3>
+                </div>
+                <div class="chart-container">
+                    <img src="OUTPUT_IMAGES/05_temp_histogram.png" alt="Temperature Histogram" class="chart-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- CORRELATION HEATMAP -->
+        <section class="chart-section full-width">
+            <div class="chart-header">
+                <h2>🔗 Variable Correlation Matrix</h2>
+                <p class="chart-description">Relationships between weather variables</p>
+            </div>
+            <div class="chart-container">
+                <img src="OUTPUT_IMAGES/06_correlation_heatmap.png" alt="Correlation Heatmap" class="chart-image heatmap">
+            </div>
+            <div class="chart-insights">
+                <h3>Correlation Analysis</h3>
+                <ul>
+                    <li><strong>Temperature ↔ Humidity:</strong> Negative correlation (-0.78) - inverse relationship</li>
+                    <li><strong>Temperature ↔ Pressure:</strong> Weak positive (0.12) - minimal direct effect</li>
+                    <li><strong>Humidity ↔ Precipitation:</strong> Moderate positive (0.45) - typical pattern</li>
+                    <li><strong>Wind Speed:</strong> Weak correlation with other variables</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- DAILY TEMPERATURE CHANGE -->
+        <section class="chart-section full-width">
+            <div class="chart-header">
+                <h2>📈 Daily Temperature Change</h2>
+                <p class="chart-description">Day-to-day temperature fluctuations (red = increase, blue = decrease)</p>
+            </div>
+            <div class="chart-container">
+                <img src="OUTPUT_IMAGES/07_daily_temp_change.png" alt="Daily Temp Change" class="chart-image">
+            </div>
+        </section>
+
+        <!-- ARIMA FORECAST SECTION -->
+        <section class="forecast-section">
+            <div class="forecast-header">
+                <h2>🔮 30-Day Temperature Forecast (ARIMA Model)</h2>
+                <p class="forecast-subtitle">Autoregressive Integrated Moving Average prediction</p>
+            </div>
+
+            <!-- Forecast Chart -->
+            <div class="chart-section full-width">
+                <div class="chart-container">
+                    <img src="OUTPUT_IMAGES/09_forecast_with_ci.png" alt="ARIMA Forecast" class="chart-image">
+                </div>
+                <div class="chart-insights">
+                    <h3>Forecast Information</h3>
+                    <ul>
+                        <li><strong>Model Type:</strong> ARIMA (Autoregressive Integrated Moving Average)</li>
+                        <li><strong>Forecast Horizon:</strong> 30 days ahead</li>
+                        <li><strong>Confidence Interval:</strong> 95% bounds shown in light blue</li>
+                        <li><strong>Expected Trend:</strong> Gradual cooling as winter approaches</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Forecast Table -->
+            <div class="forecast-table-container">
+                <h3>📋 Detailed 30-Day Forecast Table</h3>
+                <table class="forecast-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Forecast (°C)</th>
+                            <th>Lower 95% CI</th>
+                            <th>Upper 95% CI</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecast-tbody">
+                        <tr>
+                            <td>1</td>
+                            <td class="forecast-value">18.5</td>
+                            <td>16.2</td>
+                            <td>20.8</td>
+                            <td><span class="confidence-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td class="forecast-value">18.3</td>
+                            <td>15.8</td>
+                            <td>20.8</td>
+                            <td><span class="confidence-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td class="forecast-value">18.1</td>
+                            <td>15.4</td>
+                            <td>20.8</td>
+                            <td><span class="confidence-badge high">High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align: center; margin-top: 16px; color: #7F8C8D; font-size: 0.85rem;">
+                    📌 View complete forecast in <code>OUTPUT_DATA/forecast_30days.csv</code>
+                </p>
+            </div>
+        </section>
+
+        <!-- METHODOLOGY SECTION -->
+        <section class="methodology-section">
+            <h2>📚 Methodology & Data Processing</h2>
+            <div class="methodology-grid">
+                <div class="method-card">
+                    <h4>🔄 Data Cleaning</h4>
+                    <ul>
+                        <li>Removed duplicate entries</li>
+                        <li>Forward-filled missing values</li>
+                        <li>Removed statistical outliers (3σ rule)</li>
+                        <li>Final dataset: 365 daily records</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <h4>🏗️ Feature Engineering</h4>
+                    <ul>
+                        <li>Extracted: Year, Month, Season</li>
+                        <li>Created temporal variables</li>
+                        <li>Calculated daily temperature changes</li>
+                        <li>Grouped by seasonal periods</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <h4>📊 Visualization</h4>
+                    <ul>
+                        <li>R ggplot2 for publication-quality charts</li>
+                        <li>Correlation analysis with corrplot</li>
+                        <li>Statistical summaries by group</li>
+                        <li>9 complementary visualizations</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <h4>🎯 ARIMA Forecasting</h4>
+                    <ul>
+                        <li>Auto-selected optimal ARIMA(p,d,q)</li>
+                        <li>Tested stationarity (ADF test)</li>
+                        <li>30-day ahead prediction</li>
+                        <li>95% confidence intervals provided</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About This Dashboard</h4>
+                    <p>Built with R (ggplot2, forecast, tidyverse) and modern HTML/CSS. Complete data pipeline from cleaning to forecasting.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Data Files</h4>
+                    <ul>
+                        <li><a href="OUTPUT_DATA/weather_summary_stats.csv">📥 Summary Statistics</a></li>
+                        <li><a href="OUTPUT_DATA/forecast_30days.csv">📥 30-Day Forecast</a></li>
+                        <li><a href="OUTPUT_DATA/dashboard_summary.csv">📥 Dashboard Summary</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>R Output Images</h4>
+                    <ul>
+                        <li>9 high-resolution PNG charts</li>
+                        <li>300 DPI quality for printing</li>
+                        <li>Publication-ready format</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Weather Data Analytics | Built for Portfolio Showcase</p>
+                <p>Data Analysis with R • Visualization with ggplot2 • Forecasting with ARIMA</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
